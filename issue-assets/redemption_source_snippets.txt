@@ -1,0 +1,43 @@
+Source: tasks/daily/redemption.py (v2026.12.16)
+Only the three spots referenced in issue #1651 are included.
+
+--- L24-34: RESULTS tuple (L29) ---
+TOUCH_RESULT = (260 / 1280, 290 / 720, 760 / 1280, 125 / 720)
+TOUCH_RESULT_TITLE = (570 / 1280, 235 / 720, 140 / 1280, 40 / 720)
+TOUCH_CLOSE_DIALOG = (300 / 1280, 235 / 720, 680 / 1280, 295 / 720)
+TOUCH_ERROR = (245 / 1280, 428 / 720, 790 / 1280, 36 / 720)
+CLIPBOARD_PROMPT = ("请求从剪切板粘贴", "请求从剪贴板粘贴")
+RESULTS = ("兑换成功", "兑换码已过期", "无效的兑换码", "兑换码已被使用")
+
+
+def _wait_for_paste(touch):
+    target = "./assets/images/share/redemption/clear.png"
+    if not touch:
+
+--- L222-232: valid_codes_for_server (official code source) ---
+        raise
+
+    executor.shutdown(wait=False)
+    raise RuntimeError("所有 URL 均不可用（可能被 DNS 劫持 / SNI 阻断 / 网络异常）")
+
+
+def valid_codes_for_server(server: str, now: Optional[datetime.datetime] = None) -> List[str]:
+    """
+    返回指定服务器的未过期兑换码列表。
+    expires_at 使用 ISO 8601 格式；为 null 表示不过期。
+    """
+
+--- L440-452: timeout branch (L447) ---
+                        log.info(f"{result}: {yellow(code)} ({idx}/{len(codes_to_use)})")
+                        used_key = _used_code_key(code, server)
+                        if used_key not in used:
+                            used.append(used_key)
+                            cfg.set_value("already_used_codes", used)
+                        _dismiss(touch)
+                    else:
+                        log.warning(f"兑换结果检测超时: {yellow(code)} ({idx}/{len(codes_to_use)})")
+                        _dismiss(touch)
+                    if touch and result == "兑换成功":
+                        if not _close_success_dialog():
+                            return False
+                    else:
